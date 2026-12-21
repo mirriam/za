@@ -30,3 +30,10 @@ jobs:
             git commit -m 'Refresh South Africa job feed'
             git push
           fi
+      - name: Publish verified vacancies to South Africa WordPress
+        if: github.ref == 'refs/heads/main'
+        env:
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          INTERNAL_BOT_KEY: ${{ secrets.INTERNAL_BOT_KEY }}
+        run: python publish_wordpress.py
